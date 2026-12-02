@@ -224,3 +224,23 @@ audio {
     animation: none;
   }
 }
+
+/*  */
+/* legal pages */
+/*  */
+
+.legal-text h2 {
+  @apply mt-6 font-mono text-xl font-bold;
+}
+
+.legal-text a {
+  @apply text-[#1f9994] underline underline-offset-2 hover:opacity-80;
+}
+
+.legal-text ul {
+  @apply list-disc pl-6;
+}
+
+.legal-text address {
+  @apply not-italic;
+}

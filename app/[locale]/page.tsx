@@ -10,6 +10,7 @@ import Audios from "@/components/AudioBlockFetcher"
 import TranslationSamples from "@/components/TranslationSamplesFetcher"
 import ReactMarkdown from "react-markdown"
 import { getSupportedLocale } from "@/lib/i18n"
+import { LegalLinks } from "@/components/LegalPage"
 
 const metadataBaseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.alina-salzer.de"
 
@@ -41,10 +42,9 @@ export default async function Page({ params }: { params: { locale: string } }) {
 
 async function Footer({ locale }: { locale: string }) {
     const { footer } = await getDato(FooterDocument, { locale })
-    if (!footer) return null
 
-    const footerTitle = footer.title ?? ""
-    const footerContent = footer.content ?? ""
+    const footerTitle = footer?.title ?? ""
+    const footerContent = footer?.content ?? ""
     const backgroundUrl = footer?.backgroundImage?.image?.url
 
     return (
@@ -55,8 +55,11 @@ async function Footer({ locale }: { locale: string }) {
                 backgroundPosition: "center calc(100% + 1rem)",
             }}
         >
-            <p className="text-xl">{footerTitle}</p>
-            <ReactMarkdown className="text-[15px] text-center">{footerContent}</ReactMarkdown>
+            {footerTitle && <p className="text-xl">{footerTitle}</p>}
+            {footerContent && <ReactMarkdown className="text-[15px] text-center">{footerContent}</ReactMarkdown>}
+            <div className="mt-4">
+                <LegalLinks locale={locale} />
+            </div>
         </footer>
     )
 }

@@ -2,4 +2,5 @@
 module.exports = {
   siteUrl: "https://www.alina-salzer.de",
   generateRobotsTxt: true,
+  exclude: ["/*/impressum", "/*/datenschutz"],
 };

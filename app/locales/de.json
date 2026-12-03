@@ -6,11 +6,5 @@
   "common": {
     "services_header_alt": "Services Kopfzeilenbild",
     "contact_bg_alt": "Kontakt Hintergrund"
-  },
-  "legal": {
-    "impressum": "Impressum",
-    "privacy": "Datenschutz",
-    "back": "Zurück zur Startseite",
-    "legal_note": ""
   }
 }

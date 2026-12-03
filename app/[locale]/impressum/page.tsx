@@ -1,25 +1,20 @@
 import type { Metadata } from "next"
 import LegalPage from "@/components/LegalPage"
-import { getLegalLabels, LOCALES } from "@/lib/legal"
+import { getSupportedLocale } from "@/lib/i18n"
 
 export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }))
+  return ["de", "en", "es", "pt"].map((locale) => ({ locale }))
 }
 
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  const { impressum } = getLegalLabels(params.locale)
-  return {
-    title: `${impressum} – ALINA SALZER`,
-    description: "Impressum von Alina Salzer, Dolmetscherin und Übersetzerin in Leipzig",
-    robots: { index: false, follow: true },
-  }
+export const metadata: Metadata = {
+  title: "Impressum – ALINA SALZER",
+  description: "Impressum von Alina Salzer, Dolmetscherin und Übersetzerin in Leipzig",
+  robots: { index: false, follow: true },
 }
 
 export default function Impressum({ params }: { params: { locale: string } }) {
-  const { impressum } = getLegalLabels(params.locale)
-
   return (
-    <LegalPage locale={params.locale} title={impressum}>
+    <LegalPage locale={getSupportedLocale(params.locale)} title="Impressum">
       <h2>Angaben gemäß § 5 DDG</h2>
       <address>
         Alina Salzer

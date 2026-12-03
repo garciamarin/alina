@@ -6,11 +6,5 @@
   "common": {
     "services_header_alt": "Imagen de cabecera de servicios",
     "contact_bg_alt": "Fondo del bloque de contacto"
-  },
-  "legal": {
-    "impressum": "Aviso legal",
-    "privacy": "Privacidad",
-    "back": "Volver al inicio",
-    "legal_note": "Jurídicamente vinculante solo en alemán."
   }
 }

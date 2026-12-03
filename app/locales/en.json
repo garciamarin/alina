@@ -6,11 +6,5 @@
   "common": {
     "services_header_alt": "Services header image",
     "contact_bg_alt": "Contact block background"
-  },
-  "legal": {
-    "impressum": "Legal notice",
-    "privacy": "Privacy policy",
-    "back": "Back to home",
-    "legal_note": "Legally binding in German only."
   }
 }

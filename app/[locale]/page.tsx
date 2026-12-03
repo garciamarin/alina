@@ -12,8 +12,6 @@ import ReactMarkdown from "react-markdown"
 import { getSupportedLocale } from "@/lib/i18n"
 import { LegalLinks } from "@/components/LegalPage"
 
-const metadataBaseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.alina-salzer.de"
-
 export default async function Page({ params }: { params: { locale: string } }) {
     const locale = getSupportedLocale(params.locale)
     let { header } = await getDato(HeaderDocument, { locale })
@@ -64,41 +62,64 @@ async function Footer({ locale }: { locale: string }) {
     )
 }
 
-export const metadata: Metadata = {
-    metadataBase: new URL(metadataBaseUrl),
-    title: 'ALINA SALZER',
-    description: 'Dolmetscherin und Übersetzerin in Leipzig',
-    keywords: [
-        'Alina Salzer',
-        'Dolmetscherin',
-        'Übersetzerin',
-        'Konferenzdolmetschen',
-        'Deutsch Spanisch Portugiesisch Englisch',
-        'beeidigte Übersetzerin',
-        'Translator',
-        'Interpreter',
-        'Translation',
-        'Simultaneous Interpreting',
-        'Remote Interpreting'
-    ],
-    authors: [{ name: 'Alina Salzer' }],
-    openGraph: {
+const SITE_URL = "https://www.alina-salzer.de"
+
+const LOCALE_META = {
+    de: { description: 'Dolmetscherin und Übersetzerin in Leipzig', ogLocale: 'de_DE' },
+    en: { description: 'Interpreter and translator in Leipzig', ogLocale: 'en_US' },
+    es: { description: 'Intérprete y traductora en Leipzig', ogLocale: 'es_ES' },
+    pt: { description: 'Intérprete e tradutora em Leipzig', ogLocale: 'pt_PT' },
+} as const
+
+export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
+    const locale = getSupportedLocale(params.locale)
+    const { description, ogLocale } = LOCALE_META[locale]
+
+    return {
         title: 'ALINA SALZER',
-        description: 'Dolmetscherin und Übersetzerin in Leipzig',
-        url: 'https://www.alina-salzer.de',
-        siteName: 'ALINA SALZER',
-        locale: 'de_DE',
-        type: 'website',
-        images: [
-            {
-                url: '/images/logo.png',
-                width: 983,
-                height: 1013,
-                alt: 'Portrait of Alina Salzer with translation languages listed',
-            },
+        description,
+        keywords: [
+            'Alina Salzer',
+            'Dolmetscherin',
+            'Übersetzerin',
+            'Konferenzdolmetschen',
+            'Deutsch Spanisch Portugiesisch Englisch',
+            'beeidigte Übersetzerin',
+            'Translator',
+            'Interpreter',
+            'Translation',
+            'Simultaneous Interpreting',
+            'Remote Interpreting'
         ],
-    },
-    icons: {
-        icon: '/images/favicon.ico',
-    },
+        authors: [{ name: 'Alina Salzer' }],
+        alternates: {
+            canonical: `/${locale}`,
+            languages: {
+                de: '/de',
+                en: '/en',
+                es: '/es',
+                pt: '/pt',
+                'x-default': '/de',
+            },
+        },
+        openGraph: {
+            title: 'ALINA SALZER',
+            description,
+            url: `${SITE_URL}/${locale}`,
+            siteName: 'ALINA SALZER',
+            locale: ogLocale,
+            type: 'website',
+            images: [
+                {
+                    url: '/images/logo.png',
+                    width: 983,
+                    height: 1013,
+                    alt: 'Portrait of Alina Salzer with translation languages listed',
+                },
+            ],
+        },
+        icons: {
+            icon: '/images/favicon.ico',
+        },
+    }
 }

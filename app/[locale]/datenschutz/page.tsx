@@ -1,25 +1,20 @@
 import type { Metadata } from "next"
 import LegalPage from "@/components/LegalPage"
-import { getLegalLabels, LOCALES } from "@/lib/legal"
+import { getSupportedLocale } from "@/lib/i18n"
 
 export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }))
+  return ["de", "en", "es", "pt"].map((locale) => ({ locale }))
 }
 
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  const { privacy } = getLegalLabels(params.locale)
-  return {
-    title: `${privacy} – ALINA SALZER`,
-    description: "Datenschutzerklärung der Website von Alina Salzer",
-    robots: { index: false, follow: true },
-  }
+export const metadata: Metadata = {
+  title: "Datenschutz – ALINA SALZER",
+  description: "Datenschutzerklärung der Website von Alina Salzer",
+  robots: { index: false, follow: true },
 }
 
 export default function Datenschutz({ params }: { params: { locale: string } }) {
-  const { privacy } = getLegalLabels(params.locale)
-
   return (
-    <LegalPage locale={params.locale} title={privacy}>
+    <LegalPage locale={getSupportedLocale(params.locale)} title="Datenschutz">
       <p>
         Der Schutz deiner Daten ist mir wichtig. Diese Website kommt ohne Cookies, Tracking und
         Analyse-Tools aus. Hier erkläre ich, welche Daten dennoch anfallen und wie ich damit
